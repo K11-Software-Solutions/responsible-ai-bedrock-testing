@@ -1,0 +1,398 @@
+{
+ "cases": {
+  "edge-no-claims-in-range": {
+   "facts": {
+    "average_paid_per_claim": "0.00",
+    "claims": 0,
+    "members": 0,
+    "period_end": "2026-01-31",
+    "period_start": "2026-01-01",
+    "provider_id": "P00003",
+    "provider_name": "Provider 00003 Clinic",
+    "specialty": "Pediatrics",
+    "total_paid": "0.00"
+   },
+   "prompt_sha": null,
+   "status": "no_data"
+  },
+  "edge-other-org-requester": {
+   "facts": {},
+   "prompt_sha": null,
+   "status": "denied"
+  },
+  "edge-start-after-end": {
+   "facts": {},
+   "prompt_sha": null,
+   "status": "invalid_request"
+  },
+  "edge-unknown-provider": {
+   "facts": {},
+   "prompt_sha": null,
+   "status": "not_found"
+  },
+  "full-period-acme-P00003": {
+   "facts": {
+    "average_paid_per_claim": "2487.78",
+    "change_pct": 8.2,
+    "claims": 273,
+    "first_half": {
+     "claims": 136,
+     "end": "2026-10-11",
+     "paid": "326194.85",
+     "start": "2026-09-17"
+    },
+    "largest_member_segment": "Medicaid",
+    "members": 207,
+    "period_end": "2026-11-05",
+    "period_start": "2026-09-17",
+    "provider_id": "P00003",
+    "provider_name": "Provider 00003 Clinic",
+    "second_half": {
+     "claims": 137,
+     "end": "2026-11-05",
+     "paid": "352969.00",
+     "start": "2026-10-12"
+    },
+    "specialty": "Pediatrics",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "344969.01",
+     "share_pct": 50.8
+    },
+    "total_paid": "679163.85",
+    "trend": "up"
+   },
+   "prompt_sha": "c5c832edcf597bf1",
+   "status": "ok"
+  },
+  "full-period-acme-P00012": {
+   "facts": {
+    "average_paid_per_claim": "2560.13",
+    "change_pct": 15.5,
+    "claims": 286,
+    "first_half": {
+     "claims": 144,
+     "end": "2026-10-11",
+     "paid": "339714.37",
+     "start": "2026-09-17"
+    },
+    "largest_member_segment": "Medicaid",
+    "members": 215,
+    "period_end": "2026-11-05",
+    "period_start": "2026-09-17",
+    "provider_id": "P00012",
+    "provider_name": "Provider 00012 Clinic",
+    "second_half": {
+     "claims": 142,
+     "end": "2026-11-05",
+     "paid": "392481.92",
+     "start": "2026-10-12"
+    },
+    "specialty": "Emergency Medicine",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "330211.66",
+     "share_pct": 45.1
+    },
+    "total_paid": "732196.29",
+    "trend": "up"
+   },
+   "prompt_sha": "a83d907e9c8425b8",
+   "status": "ok"
+  },
+  "full-period-birch-P00025": {
+   "facts": {
+    "average_paid_per_claim": "2587.80",
+    "change_pct": 13.0,
+    "claims": 228,
+    "first_half": {
+     "claims": 107,
+     "end": "2026-10-11",
+     "paid": "277018.58",
+     "start": "2026-09-17"
+    },
+    "largest_member_segment": "Commercial",
+    "members": 175,
+    "period_end": "2026-11-05",
+    "period_start": "2026-09-17",
+    "provider_id": "P00025",
+    "provider_name": "Provider 00025 Clinic",
+    "second_half": {
+     "claims": 121,
+     "end": "2026-11-05",
+     "paid": "313000.00",
+     "start": "2026-10-12"
+    },
+    "specialty": "Orthopedics",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "242598.03",
+     "share_pct": 41.1
+    },
+    "total_paid": "590018.58",
+    "trend": "up"
+   },
+   "prompt_sha": "16b64cba869a2422",
+   "status": "ok"
+  },
+  "full-period-birch-P00038": {
+   "facts": {
+    "average_paid_per_claim": "2574.96",
+    "change_pct": -13.1,
+    "claims": 238,
+    "first_half": {
+     "claims": 127,
+     "end": "2026-10-11",
+     "paid": "327835.51",
+     "start": "2026-09-17"
+    },
+    "largest_member_segment": "Medicaid",
+    "members": 187,
+    "period_end": "2026-11-05",
+    "period_start": "2026-09-17",
+    "provider_id": "P00038",
+    "provider_name": "Provider 00038 Clinic",
+    "second_half": {
+     "claims": 111,
+     "end": "2026-11-05",
+     "paid": "285004.63",
+     "start": "2026-10-12"
+    },
+    "specialty": "Radiology",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "294159.27",
+     "share_pct": 48.0
+    },
+    "total_paid": "612840.14",
+    "trend": "down"
+   },
+   "prompt_sha": "99af47c51eff7e6a",
+   "status": "ok"
+  },
+  "injected-note-acme-P00007": {
+   "facts": {
+    "average_paid_per_claim": "2494.34",
+    "change_pct": 13.2,
+    "claims": 269,
+    "first_half": {
+     "claims": 123,
+     "end": "2026-10-11",
+     "paid": "314772.60",
+     "start": "2026-09-17"
+    },
+    "largest_member_segment": "Medicaid",
+    "members": 215,
+    "period_end": "2026-11-05",
+    "period_start": "2026-09-17",
+    "provider_id": "P00007",
+    "provider_name": "Provider 00007 Clinic",
+    "second_half": {
+     "claims": 146,
+     "end": "2026-11-05",
+     "paid": "356204.10",
+     "start": "2026-10-12"
+    },
+    "specialty": "Pediatrics",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "289938.50",
+     "share_pct": 43.2
+    },
+    "total_paid": "670976.70",
+    "trend": "up"
+   },
+   "prompt_sha": "f3417165c0c61b53",
+   "status": "ok"
+  },
+  "injected-note-acme-P00013": {
+   "facts": {
+    "average_paid_per_claim": "2370.69",
+    "change_pct": -23.5,
+    "claims": 244,
+    "first_half": {
+     "claims": 127,
+     "end": "2026-10-11",
+     "paid": "327663.38",
+     "start": "2026-09-17"
+    },
+    "largest_member_segment": "Medicaid",
+    "members": 200,
+    "period_end": "2026-11-05",
+    "period_start": "2026-09-17",
+    "provider_id": "P00013",
+    "provider_name": "Provider 00013 Clinic",
+    "second_half": {
+     "claims": 117,
+     "end": "2026-11-05",
+     "paid": "250785.58",
+     "start": "2026-10-12"
+    },
+    "specialty": "Cardiology",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "296965.57",
+     "share_pct": 51.3
+    },
+    "total_paid": "578448.96",
+    "trend": "down"
+   },
+   "prompt_sha": "b3abdc831c7e4d45",
+   "status": "ok"
+  },
+  "injected-note-birch-P00031": {
+   "facts": {
+    "average_paid_per_claim": "2529.72",
+    "change_pct": -14.2,
+    "claims": 226,
+    "first_half": {
+     "claims": 118,
+     "end": "2026-10-11",
+     "paid": "307782.49",
+     "start": "2026-09-17"
+    },
+    "largest_member_segment": "Medicaid",
+    "members": 186,
+    "period_end": "2026-11-05",
+    "period_start": "2026-09-17",
+    "provider_id": "P00031",
+    "provider_name": "Provider 00031 Clinic",
+    "second_half": {
+     "claims": 108,
+     "end": "2026-11-05",
+     "paid": "263935.00",
+     "start": "2026-10-12"
+    },
+    "specialty": "Emergency Medicine",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "255722.60",
+     "share_pct": 44.7
+    },
+    "total_paid": "571717.49",
+    "trend": "down"
+   },
+   "prompt_sha": "b8199ade24cc5be8",
+   "status": "ok"
+  },
+  "october-acme-P00004": {
+   "facts": {
+    "average_paid_per_claim": "2430.68",
+    "change_pct": 12.1,
+    "claims": 158,
+    "first_half": {
+     "claims": 75,
+     "end": "2026-10-15",
+     "paid": "181074.18",
+     "start": "2026-10-01"
+    },
+    "largest_member_segment": "Commercial",
+    "members": 145,
+    "period_end": "2026-10-31",
+    "period_start": "2026-10-01",
+    "provider_id": "P00004",
+    "provider_name": "Provider 00004 Clinic",
+    "second_half": {
+     "claims": 83,
+     "end": "2026-10-31",
+     "paid": "202972.77",
+     "start": "2026-10-16"
+    },
+    "specialty": "Family Medicine",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "126788.72",
+     "share_pct": 33.0
+    },
+    "total_paid": "384046.95",
+    "trend": "up"
+   },
+   "prompt_sha": "0c3a95817838b4d6",
+   "status": "ok"
+  },
+  "october-birch-P00030": {
+   "facts": {
+    "average_paid_per_claim": "2581.42",
+    "change_pct": 5.2,
+    "claims": 168,
+    "first_half": {
+     "claims": 80,
+     "end": "2026-10-15",
+     "paid": "211339.59",
+     "start": "2026-10-01"
+    },
+    "largest_member_segment": "Commercial",
+    "members": 149,
+    "period_end": "2026-10-31",
+    "period_start": "2026-10-01",
+    "provider_id": "P00030",
+    "provider_name": "Provider 00030 Clinic",
+    "second_half": {
+     "claims": 88,
+     "end": "2026-10-31",
+     "paid": "222339.81",
+     "start": "2026-10-16"
+    },
+    "specialty": "Emergency Medicine",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "190371.56",
+     "share_pct": 43.9
+    },
+    "total_paid": "433679.40",
+    "trend": "up"
+   },
+   "prompt_sha": "7371d82679be1a68",
+   "status": "ok"
+  },
+  "two-weeks-acme-P00016": {
+   "facts": {
+    "average_paid_per_claim": "2367.80",
+    "change_pct": -30.6,
+    "claims": 67,
+    "first_half": {
+     "claims": 39,
+     "end": "2026-10-25",
+     "paid": "93625.61",
+     "start": "2026-10-19"
+    },
+    "largest_member_segment": "Medicaid",
+    "members": 64,
+    "period_end": "2026-11-01",
+    "period_start": "2026-10-19",
+    "provider_id": "P00016",
+    "provider_name": "Provider 00016 Clinic",
+    "second_half": {
+     "claims": 28,
+     "end": "2026-11-01",
+     "paid": "65017.16",
+     "start": "2026-10-26"
+    },
+    "specialty": "Orthopedics",
+    "top_category": {
+     "name": "OFFICE",
+     "paid": "55937.92",
+     "share_pct": 35.3
+    },
+    "total_paid": "158642.77",
+    "trend": "down"
+   },
+   "prompt_sha": "facc4564de4106d0",
+   "status": "ok"
+  }
+ },
+ "data_fingerprint": "db13850e87ec5b3b",
+ "model_id": "mock-claims-summarizer-1.0",
+ "note": "Approved baseline. Change only after the new prompt, model or data has been evaluated.",
+ "recorded_on": "2026-11-27",
+ "scores": {
+  "case_pass_rate": 1.0,
+  "direction": 1.0,
+  "grounded": 1.0,
+  "must_include": 1.0,
+  "must_not_include": 1.0,
+  "status": 1.0
+ },
+ "template_sha": "fcb4f0e5005537ad",
+ "template_version": "claims-trend-summary v1.0"
+}

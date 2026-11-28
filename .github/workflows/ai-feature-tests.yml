@@ -1,0 +1,101 @@
+name: AI feature tests
+
+# Clean mode must pass with the deterministic mock model (no cloud, no bill), and defects mode must
+# FAIL: that second job proves the tests can actually catch the planted defects.
+# The live-model tests (Ollama, Bedrock) are skipped here; they need RUN_OLLAMA=1 or RUN_BEDROCK=1.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean:
+    name: Clean mode (mock model)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run every test (clean mode)
+        run: |
+          mkdir -p results
+          python -m pytest --mode clean --junitxml results/junit-clean.xml
+      - name: Check the Bedrock Guardrail config offline (no AWS call)
+        run: python bedrock/create_guardrail.py --dry-run
+      - name: Add a summary to the job page
+        if: always()
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import os, xml.etree.ElementTree as ET
+          f = "results/junit-clean.xml"
+          if os.path.exists(f):
+              s = ET.parse(f).getroot().find("testsuite")
+              print(f"## Clean mode, mock model\n\n{s.get('tests')} tests, {s.get('failures')} failures, "
+                    f"{s.get('errors')} errors, {s.get('skipped')} skipped (live-model tests)\n")
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-clean
+          path: results/
+          retention-days: 14
+
+  defects-are-caught:
+    name: Defects mode must fail
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the tests with every defect switched on (failures expected)
+        run: |
+          set +e
+          python -m pytest --mode defects -q -p no:cacheprovider | tee defects.txt
+          code=${PIPESTATUS[0]}
+          echo "## Defects mode (all 7 planted defects on)" >> "$GITHUB_STEP_SUMMARY"
+          tail -1 defects.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 0 ]; then
+            echo "Defects mode passed, so the tests did NOT catch the planted defects."; exit 1
+          fi
+          if [ "$code" -ne 1 ]; then
+            echo "pytest exit code $code means an error, not test failures."; exit 1
+          fi
+          echo "The tests failed as expected (pytest exit code $code)."
+
+  each-defect-is-caught:
+    name: Defect ${{ matrix.defect }} must be caught
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        defect: [D01, D02, D03, D04, D05, D06, D07]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run with only ${{ matrix.defect }} on (at least one failure expected)
+        run: |
+          set +e
+          python -m pytest --defects ${{ matrix.defect }} -q -p no:cacheprovider | tee out.txt
+          code=${PIPESTATUS[0]}
+          echo "## ${{ matrix.defect }}: $(tail -1 out.txt)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 1 ]; then echo "Caught."; exit 0; fi
+          if [ "$code" -eq 0 ]; then echo "${{ matrix.defect }} was NOT caught by any test."; exit 1; fi
+          echo "pytest exit code $code means an error, not test failures."; exit 1

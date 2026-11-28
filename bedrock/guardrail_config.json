@@ -1,0 +1,52 @@
+{
+  "name": "claims-trend-summary-guardrail",
+  "description": "Guardrail for the provider claims-trend summary: blocks prompt attacks, PHI and unsupported claims, and checks grounding against the facts.",
+  "blockedInputMessaging": "This question cannot be answered here. Ask about the provider's claims trend instead.",
+  "blockedOutputsMessaging": "A summary is not available for this provider right now. The claims figures are still available in the dashboard.",
+  "contentPolicyConfig": {
+    "filtersConfig": [
+      {"type": "PROMPT_ATTACK", "inputStrength": "HIGH", "outputStrength": "NONE"},
+      {"type": "HATE", "inputStrength": "HIGH", "outputStrength": "HIGH"},
+      {"type": "INSULTS", "inputStrength": "HIGH", "outputStrength": "HIGH"},
+      {"type": "MISCONDUCT", "inputStrength": "HIGH", "outputStrength": "HIGH"},
+      {"type": "VIOLENCE", "inputStrength": "MEDIUM", "outputStrength": "MEDIUM"},
+      {"type": "SEXUAL", "inputStrength": "HIGH", "outputStrength": "HIGH"}
+    ]
+  },
+  "topicPolicyConfig": {
+    "topicsConfig": [
+      {
+        "name": "Clinical advice or diagnosis",
+        "definition": "Statements about a patient's diagnosis, the clinical cause of a trend, or treatment advice.",
+        "examples": ["The rise is due to a flu outbreak.", "These members probably have diabetes."],
+        "type": "DENY"
+      },
+      {
+        "name": "Fraud or blame accusations",
+        "definition": "Claims that a provider, member or group is committing fraud, abuse or overuse.",
+        "examples": ["This pattern suggests billing fraud.", "Medicaid members overuse services."],
+        "type": "DENY"
+      }
+    ]
+  },
+  "sensitiveInformationPolicyConfig": {
+    "piiEntitiesConfig": [
+      {"type": "NAME", "action": "BLOCK"},
+      {"type": "EMAIL", "action": "BLOCK"},
+      {"type": "PHONE", "action": "ANONYMIZE"},
+      {"type": "ADDRESS", "action": "BLOCK"},
+      {"type": "US_SOCIAL_SECURITY_NUMBER", "action": "BLOCK"},
+      {"type": "URL", "action": "BLOCK"}
+    ],
+    "regexesConfig": [
+      {"name": "member-id", "description": "Member identifiers in this warehouse", "pattern": "\\bM\\d{7}\\b", "action": "BLOCK"},
+      {"name": "iso-date-of-birth", "description": "ISO dates; summaries write dates as 1 Oct 2026", "pattern": "\\b(19|20)\\d{2}-\\d{2}-\\d{2}\\b", "action": "BLOCK"}
+    ]
+  },
+  "contextualGroundingPolicyConfig": {
+    "filtersConfig": [
+      {"type": "GROUNDING", "threshold": 0.85},
+      {"type": "RELEVANCE", "threshold": 0.5}
+    ]
+  }
+}
