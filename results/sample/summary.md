@@ -6,8 +6,8 @@ Model: the deterministic **mock** model. These are lab results from synthetic da
 
 | Mode | Tests | Passed | Failed | Skipped | Wall time |
 |---|---|---|---|---|---|
-| clean | 153 | 151 | 0 | 2 | 20 s |
-| defects | 153 | 48 | 103 | 2 | 32 s |
+| clean | 153 | 151 | 0 | 2 | 16 s |
+| defects | 153 | 48 | 103 | 2 | 24 s |
 
 ## Skipped tests (live models)
 

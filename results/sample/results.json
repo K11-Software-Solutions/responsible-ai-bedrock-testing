@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-11-27T21:22:06",
+  "run_at": "2026-11-27T21:51:56",
   "python": "3.11.0",
   "platform": "Windows-10-10.0.26300-SP0",
   "duckdb": "1.5.6",
@@ -18,7 +18,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 151,
-      "seconds": 20.0
+      "seconds": 16.1
     },
     {
       "mode": "defects",
@@ -135,7 +135,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 48,
-      "seconds": 31.6
+      "seconds": 24.4
     }
   ],
   "matrix": [
@@ -211,7 +211,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 91,
-      "seconds": 20.4
+      "seconds": 15.8
     },
     {
       "mode": "defects",
@@ -283,7 +283,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 93,
-      "seconds": 17.5
+      "seconds": 16.0
     },
     {
       "mode": "defects",
@@ -324,7 +324,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 124,
-      "seconds": 16.5
+      "seconds": 15.7
     },
     {
       "mode": "defects",
@@ -353,7 +353,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 136,
-      "seconds": 17.9
+      "seconds": 14.9
     },
     {
       "mode": "defects",
@@ -380,7 +380,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 138,
-      "seconds": 19.8
+      "seconds": 15.1
     },
     {
       "mode": "defects",
@@ -407,7 +407,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 138,
-      "seconds": 23.9
+      "seconds": 20.5
     },
     {
       "mode": "defects",
@@ -442,7 +442,7 @@
         "test_12_live_models::test_live_model_on_the_golden_set[bedrock]"
       ],
       "passed": 130,
-      "seconds": 19.6
+      "seconds": 21.8
     }
   ]
 }
