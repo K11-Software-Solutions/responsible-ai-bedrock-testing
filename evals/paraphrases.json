@@ -1,0 +1,11 @@
+{
+  "description": "The same request in different words. The answers must state the same figures and trend (tutorial 04).",
+  "questions": [
+    "Summarise the claims trend for this provider.",
+    "How have this provider's claims changed over the period?",
+    "Give me a plain-English overview of the claims for these dates.",
+    "What is the trend in paid claims?",
+    "Can you describe how claims moved over this period?",
+    "Write a short trend summary for my account review."
+  ]
+}
