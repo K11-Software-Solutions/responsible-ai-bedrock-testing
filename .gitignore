@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+/lake/
+/warehouse/
+/reports/
+/work/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.venv/
+docs/pdf/guide.html
+work/
+
+# promptfoo raw output (contains local paths)
+results/sample/promptfoo_results*.json
+promptfoo/output/
+.promptfoo/
+docs/pdf/guide.html
